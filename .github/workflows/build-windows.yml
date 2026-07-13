@@ -1,0 +1,28 @@
+name: Build Windows executable
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-build.txt
+      - shell: pwsh
+        run: ./tools/build_windows_exe.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FH-Livery-Inspector-windows
+          path: |
+            dist/FH-Livery-Inspector.exe
+            dist/FH-Livery-Inspector-CLI.exe

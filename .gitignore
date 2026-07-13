@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+release/
+FH-Livery-Inspector-Preview-Cache/
+*.log
