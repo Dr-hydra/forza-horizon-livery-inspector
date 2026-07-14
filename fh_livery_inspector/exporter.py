@@ -16,7 +16,6 @@ from .gyvl import (
     layergroup_to_painter_json,
     livery_to_surface_json,
 )
-from .painter_compat import expand_reverse_winding_glyphs
 from .parser import (
     ParseError,
     decompress_c_group,
@@ -137,10 +136,6 @@ def export_layergroup(source: Path, output_dir: Path) -> dict[str, Any]:
         raise ParseError(f"LayerGroup C_group file not found: {core}")
 
     painter = layergroup_to_painter_json(core)
-    painter["shapes"], compatibility = expand_reverse_winding_glyphs(painter["shapes"])
-    painter["source_shape_count"] = painter["shape_count"]
-    painter["shape_count"] = len(painter["shapes"])
-    painter["preview_compatibility"] = compatibility
     provenance = build_layergroup_provenance(resource)
     output_dir.mkdir(parents=True, exist_ok=True)
     remove_previous_export_files(output_dir)

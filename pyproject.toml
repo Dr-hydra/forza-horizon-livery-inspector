@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "forza-horizon-livery-inspector"
-version = "0.1.0"
+version = "0.1.1"
 description = "Local-only, read-only FH4/FH5/FH6 livery and vinyl-group inspector"
 readme = "README.md"
 requires-python = ">=3.11"

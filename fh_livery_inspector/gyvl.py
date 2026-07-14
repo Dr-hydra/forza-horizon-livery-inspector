@@ -260,17 +260,18 @@ class GyvlTreeParser:
         blue, green, red, alpha = self.data[offset + 27 : offset + 31]
         mask = bool(self.data[offset + 31])
 
-        # gyvl and the Painter memory layout use opposite horizontal-shear signs.
-        layer = transform_matrix(x, y, sx, sy, rotation, -saved_skew)
-        world = parent.then(layer)
+        # Compose in visual coordinates, then expose the game-memory skew sign.
+        visual_layer = transform_matrix(x, y, sx, sy, rotation, -saved_skew)
+        world = parent.then(visual_layer)
         world_x, world_y = world.point(0.0, 0.0)
-        world_sx, world_sy, world_rotation, world_skew = decompose_for_painter(world)
+        world_sx, world_sy, world_rotation, visual_skew = decompose_for_painter(world)
+        memory_skew = -visual_skew
         painter_word, word_flags = self._painter_type_word(word)
         shape = {
             "type": TYPE_CODE_BASE + painter_word,
             "type_word": painter_word,
             "type_word_hex": f"0x{painter_word:04x}",
-            "data": [world_x, world_y, world_sx, world_sy, world_rotation, world_skew, int(mask)],
+            "data": [world_x, world_y, world_sx, world_sy, world_rotation, memory_skew, int(mask)],
             "color": [red, green, blue, alpha],
             "mask": mask,
             "score": 0,
@@ -472,15 +473,16 @@ class LiveryGyvlParser(GyvlTreeParser):
         mask = bool(self.data[offset + 31])
 
         world_x, world_y = parent.position.point(x, y)
-        layer_basis = transform_matrix(0.0, 0.0, sx, sy, rotation, -saved_skew)
-        world_basis = parent.basis.then(layer_basis)
-        world_sx, world_sy, world_rotation, world_skew = decompose_for_painter(world_basis)
+        visual_layer_basis = transform_matrix(0.0, 0.0, sx, sy, rotation, -saved_skew)
+        world_basis = parent.basis.then(visual_layer_basis)
+        world_sx, world_sy, world_rotation, visual_skew = decompose_for_painter(world_basis)
+        memory_skew = -visual_skew
         painter_word, word_flags = self._painter_type_word(word)
         shape = {
             "type": TYPE_CODE_BASE + painter_word,
             "type_word": painter_word,
             "type_word_hex": f"0x{painter_word:04x}",
-            "data": [world_x, world_y, world_sx, world_sy, world_rotation, world_skew, int(mask)],
+            "data": [world_x, world_y, world_sx, world_sy, world_rotation, memory_skew, int(mask)],
             "color": [red, green, blue, alpha],
             "mask": mask,
             "score": 0,

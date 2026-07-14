@@ -244,7 +244,8 @@ def shape_matrix(
     offset_x: float,
     offset_y: float,
 ) -> tuple[float, float, float, float, float, float]:
-    x, y, sx, sy, rotation, skew = (float(value) for value in data[:6])
+    x, y, sx, sy, rotation, memory_skew = (float(value) for value in data[:6])
+    skew = -memory_skew
     theta = math.radians(-rotation)
     cosine, sine = math.cos(theta), math.sin(theta)
     return (
@@ -258,7 +259,8 @@ def shape_matrix(
 
 
 def world_point(data: list[Any], local_x: float, local_y: float) -> tuple[float, float]:
-    x, y, sx, sy, rotation, skew = (float(value) for value in data[:6])
+    x, y, sx, sy, rotation, memory_skew = (float(value) for value in data[:6])
+    skew = -memory_skew
     px, py = local_x * sx + skew * local_y * sy, local_y * sy
     theta = math.radians(-rotation)
     cosine, sine = math.cos(theta), math.sin(theta)

@@ -43,7 +43,9 @@ fh-livery-inspector layergroup <LayerGroup目录或.C_group文件> -o <输出目
 ### 输出结构
 
 涂装按游戏投影面导出。FH4/FH5 使用 6 个面；FH6 最多使用 11 个面。空面会记录
-在清单中但不会生成空 JSON。超过默认 3,000 层的面会按原始顺序拆分。
+在清单中但不会生成空 JSON。每个源图层始终对应一个输出图层；`data[5]` 使用
+游戏内存的 skew 方向，内置预览器会在绘制时转换为显示坐标方向。超过默认
+3,000 层的面会按原始顺序拆分。
 
 ```text
 Livery_<id>_<time>/
@@ -127,8 +129,10 @@ fh-livery-inspector layergroup <LayerGroup-folder-or-.C_group-file> -o <output-d
 
 Liveries are exported by game projection surface. FH4/FH5 use six surfaces;
 FH6 uses up to eleven. Empty surfaces remain listed in the manifest but do not
-produce empty JSON files. Surfaces over the default 3,000-shape limit are split
-in source order.
+produce empty JSON files. Every source layer maps to exactly one output layer;
+`data[5]` uses the game-memory skew direction, while the built-in preview converts
+it to display coordinates while rendering. Surfaces over the default 3,000-shape
+limit are split while preserving source order.
 
 ```text
 Livery_<id>_<time>/
